@@ -1,0 +1,61 @@
+{
+  "name": "@cuebytes/hls-video",
+  "version": "0.1.0",
+  "description": "Tiny React HlsVideo component that plays HLS streams from CueBytes' Media CDN — uses native HLS on Safari/iOS and dynamic-imports hls.js elsewhere.",
+  "type": "module",
+  "main": "dist/index.cjs",
+  "module": "dist/index.js",
+  "types": "dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js",
+      "require": "./dist/index.cjs"
+    }
+  },
+  "files": [
+    "dist",
+    "README.md",
+    "LICENSE"
+  ],
+  "scripts": {
+    "build": "tsup src/index.tsx --format esm,cjs --dts --clean --external react --external hls.js",
+    "dev": "tsup src/index.tsx --format esm,cjs --dts --watch --external react --external hls.js",
+    "prepublishOnly": "npm run build"
+  },
+  "keywords": [
+    "react",
+    "hls",
+    "video",
+    "cloudflare-r2",
+    "cuebytes"
+  ],
+  "author": "CueBytes",
+  "license": "MIT",
+  "peerDependencies": {
+    "hls.js": "^1.5.0",
+    "react": ">=18"
+  },
+  "peerDependenciesMeta": {
+    "hls.js": {
+      "optional": false
+    }
+  },
+  "devDependencies": {
+    "@types/react": "^18.3.0",
+    "react": "^18.3.0",
+    "tsup": "^8.0.0",
+    "typescript": "^5.4.0"
+  },
+  "publishConfig": {
+    "access": "public"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/CueBytes/hls-video-react.git"
+  },
+  "bugs": {
+    "url": "https://github.com/CueBytes/hls-video-react/issues"
+  },
+  "homepage": "https://github.com/CueBytes/hls-video-react#readme"
+}
